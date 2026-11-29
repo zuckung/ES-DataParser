@@ -1131,7 +1131,6 @@ document.addEventListener("DOMContentLoaded", function() {
 	source "Outpost Tekis"
 	destination "Vinci"
 	passengers 3
-	blocked "You'll need &#60;capacity&#62; on the &#60;ship&#62; to transport Darius, Sora, and Leon."
 	to offer
 		has "Avgi: Dissonance Outreach: done"
 	on offer
@@ -17834,6 +17833,9 @@ document.addEventListener("DOMContentLoaded", function() {
 			confusion "militia"
 		system "Heutesl"
 		fleet "Scin Warfleet" 3
+	on complete
+		# Grant persistent clearance until "Acquiescence" is offered in case the player is blocked from accepting it.
+		clearance grant "Dueyu Eitch"
 </pre>
 
 </details>
@@ -17876,7 +17878,6 @@ document.addEventListener("DOMContentLoaded", function() {
 <summary>data/gegno/gegno I corroboration.txt | mission "Gegno Intervention"</summary>
 <pre>mission "Gegno Intervention"
 	landing
-	clearance
 	name "Summons from the Gegno"
 	description "Present yourself to the Gegno on &#60;destination&#62; within the next 8 days, where you will find out if you have any future with them."
 	to offer
@@ -17885,6 +17886,7 @@ document.addEventListener("DOMContentLoaded", function() {
 		not "Gegno Anticipation: offered"
 	source "Giaru Gegno"
 	destination "Dueyu Eitch"
+	clearance
 	deadline 8
 	on offer
 		fail "Scin Surveillance"
@@ -17949,6 +17951,9 @@ document.addEventListener("DOMContentLoaded", function() {
 			confusion "militia"
 		system "Heutesl"
 		fleet "Scin Warfleet" 3
+	on complete
+		# Grant persistent clearance until "Acquiescence" is offered in case the player is blocked from accepting it.
+		clearance grant "Dueyu Eitch"
 </pre>
 
 </details>
@@ -17957,12 +17962,12 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/gegno/gegno I corroboration.txt | mission "Acquiescence"</summary>
 <pre>mission "Acquiescence"
-	name `Transport the Vi Warrior to &#60;destination&#62;.`
 	landing
-	clearance
+	name `Transport the Vi Warrior to &#60;destination&#62;.`
 	description `Head to &#60;destination&#62;, with the Vi warrior as your 'passenger'.`
 	blocked `You need at least one available bunk to accept this mission.`
 	source "Dueyu Eitch"
+	clearance
 	passengers 1
 	to offer
 		or
@@ -17973,6 +17978,7 @@ document.addEventListener("DOMContentLoaded", function() {
 		not "Gegno Genocide Defense: offered"
 	destination "Tschyss"
 	on offer
+		clearance revoke "Dueyu Eitch"
 		conversation
 			`The Gegno display caution once more as fleets of both Vi and Scin ships orbit their homeworld while you begin your descent. Your Quarg "escort", which was already in the system before you, stays behind. A few smaller Gegno ships from each fleet follow you down to the planet's surface, forming up in front of you to lead you to your destination.`
 				to display
@@ -23688,6 +23694,10 @@ document.addEventListener("DOMContentLoaded", function() {
 	on visit
 		dialog `You have reached &#60;planet&#62;, but you left Nanachi's ship behind! Better depart and wait for her to arrive in this star system.`
 	on complete
+		# The next mission is a spaceport mission. In case the player leaves Hai-home but needs the clearance to land,
+		# grant them persistent clearance now. This persistent clearance will be immediately revoked after starting
+		# the next mission.
+		clearance grant "Hai-home" full "You contact the spaceport authorities and let them know that you're here to meet Nanachi, a Hai native. After being left on hold for a while, they get back to you to let you know that they've confirmed your story with Nanachi and have been cleared for landing."
 		conversation
 			`You help the family gather all their luggage and bid them farewell, but right as they disappear into a hallway Nanachi lets out a heavy sigh. "I bit off more than I could chew. Those kids kept wanting to play with the ship's controls, and one of them tried to go up the air vent in a game of hide-and-seek. I couldn't get any rest since I had to keep making sure they weren't about to dump their own bags into the void by accident."`
 			`	"Do you want to get some sleep before trying to find another mission?" you ask, hoping she won't try to overwork herself.`
@@ -23709,6 +23719,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	to offer
 		has "Nanachi 2: done"
 	on offer
+		clearance revoke "Hai-home"
 		conversation
 			`You send a message to Nanachi and you two meet up in the spaceport. You're still walking toward the job board, when she asks: "Back home I heard stories about how humans have a much larger population than the Hai, and that their home planet has even more people than Hai-home. Is it true that there are many other human worlds with spaceports this large?" You name her a few human planets that are extremely populous, and how even some planets with fewer people than this world have incredibly large spaceports.`
 			`	While you tell her stories of many different planets you've visited, she seems to be particularly interested in Earth. "I've seen a bit of human architecture in videos of planets like Allhome, but I can't even imagine what your capital must look like. Tens of thousands of years of another species' history, it sounds even more exciting than what I heard about our landmarks on Hai-home. Captain, do you think that someday, when we no longer need to be kept hidden from humanity, that I'll be able to visit Earth, and see the beauty of your capital?" Seeing how little she knows about humanity, it's not surprising that she is unaware of the state that Earth is in.`
@@ -39589,13 +39600,14 @@ document.addEventListener("DOMContentLoaded", function() {
 	description "Travel to &#60;planet&#62; and pick up a shipment of equipment from the Syndicate for repairing the refinery on Smuggler's Den."
 	source "Longjump"
 	destination "Tundra"
-	clearance
 	to offer
 		has "FW Early Warning 5: done"
 		has "FW Pirates: Diplomacy 4: done"
 	on fail
 		dialog phrase "free worlds failed"
+		clearance revoke "Tundra"
 	on offer
+		clearance grant "Tundra" limited
 		conversation
 			`JJ and Freya meet you soon after you land on &#60;origin&#62;. "Great work in the battle, Captain," Freya says. "Unfortunately, we now need to turn our attention to cleaning up Tomek's mess."`
 			`	"The people of Thule became wary of our deal with them after Tomek's attack on Greenrock," JJ explains. "They feared that they would be next, and that our negotiations with them were just an attempt to get them to distance themselves from what would be their main line of defense."`
@@ -39643,6 +39655,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	on fail
 		dialog phrase "free worlds failed"
 	on offer
+		clearance revoke "Tundra"
 		conversation
 			`Your landing site is an abandoned settlement a thousand kilometers from &#60;origin&#62;'s main spaceport. It's an old oil field that ran dry decades ago, and only a few of the landing pads are still usable. The Syndicate employees quickly load the cargo onto your ship, and say, "Now, take off quickly, before the Navy sees us doing business with a ship flying Free Worlds colors."`
 				launch
@@ -41030,20 +41043,21 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/human/free worlds 2 middle.txt | mission "FW Alphas 1.2"</summary>
 <pre>mission "FW Alphas 1.2"
+	autosave
 	landing
 	name "Liberate Poisonwood"
 	description "Destroy any pirate ships in orbit around &#60;planet&#62;, then land and eliminate the Alphas and their servants who have occupied the city."
-	autosave
 	source "New Tibet"
-	destination Poisonwood
-	clearance
+	destination "Poisonwood"
 	to offer
 		has "FW Northern 4.2A: done"
 	on fail
 		dialog phrase "free worlds failed"
+		clearance revoke "Poisonwood"
 	on offer
 		log "The Republic world of Poisonwood in the South has apparently been taken over by Alpha warlords. Hopefully the Free Worlds will be able to liberate the planet and capture or kill the Alpha leaders."
 		event "alphas capture Poisonwood"
+		clearance grant "Poisonwood"
 		conversation
 			`You land the convoy safely on &#60;origin&#62;, but everyone seems to be busy with whatever new crisis it is that Alondo alluded to; no one approaches you to help unload the ships. Eventually you track down Alondo and ask what is going on. "We just received word that Poisonwood has been captured by pirates, while all of our fleets were busy elsewhere," says Alondo. You recall that Poisonwood has remained loyal to the Republic, even though they are deep inside Free Worlds territory.`
 			choice
@@ -41090,9 +41104,9 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/human/free worlds 2 middle.txt | mission "FW Alphas 1.1A"</summary>
 <pre>mission "FW Alphas 1.1A"
+	autosave
 	name "Danforth to &#60;planet&#62;"
 	description "Escort Admiral Danforth's ship to &#60;destination&#62; so that he can leave Free space without being accidentally attacked."
-	autosave
 	source Poisonwood
 	destination "New Tibet"
 	to offer
@@ -41109,6 +41123,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	on offer
 		log "With the help of the Oathkeepers, liberated Poisonwood from the Alpha invaders."
 		event "death of nguyen" 35
+		clearance revoke "Poisonwood"
 		conversation
 			`When you meet up with Nguyen, he still looks very worried. "We think we killed them all," he says, "but we can't be sure. Also, we recovered some instruments for genetic manipulation from the factory. The Alphas can't breed normally, because if their offspring inherit some of the Alpha mutations but not others, the result is rarely viable, and even those that live long enough to be born don't have all the Alpha traits. So, they rely on artificial insemination instead."`
 			choice
@@ -42290,10 +42305,10 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/human/free worlds 3 checkmate.txt | mission "FWC Cebalrai 1"</summary>
 <pre>mission "FWC Cebalrai 1"
+	autosave
 	landing
 	name "Scout out Cebalrai"
 	description "Scout out the Navy presence in the &#60;waypoints&#62; system, then report back to Tomek on &#60;planet&#62;."
-	autosave
 	source "New Iceland"
 	waypoint "Cebalrai"
 	to offer
@@ -42315,7 +42330,6 @@ document.addEventListener("DOMContentLoaded", function() {
 				goto next
 			label wolf
 			`	"That's right," says Tomek. He doesn't seem terribly happy about it. "How else would they be doing so much damage to the Navy? It's not like they've got a massive battle fleet stashed away somewhere."`
-				goto next
 			label next
 			`	Alondo hurries off to the city hall to try to meet with the governor, and Tomek explains, "All the Wolf Pack has is a handful of very fast ships armed with nukes. They jump into the system, unload the missiles at whatever targets they can find, and then hightail it out of there before the Navy has a chance to respond. This is quite a mess you all have gotten into while I was gone, by the way."`
 			choice
@@ -42356,14 +42370,15 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/human/free worlds 3 checkmate.txt | mission "FWC Cebalrai 1B"</summary>
 <pre>mission "FWC Cebalrai 1B"
+	autosave
 	landing
 	name "Capture Cebalrai"
 	description "Lead an attack on the Cebalrai system and drive out or destroy any Navy ships that you find there."
-	autosave
 	source "New Iceland"
 	destination "Tundra"
 	clearance
 	passengers 1
+	blocked `You meet up with Tomek, who is busy looking over your landing manifest. "You'll need a bunk free for Alondo to come with you for this next mission," he says. "Meet back up with us when you're ready."`
 	to offer
 		has "FWC Cebalrai 1: done"
 	on fail
@@ -42444,10 +42459,10 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/human/free worlds 3 checkmate.txt | mission "FWC Nuke Supply 1"</summary>
 <pre>mission "FWC Nuke Supply 1"
+	autosave
 	landing
 	name "Uranium Convoy"
 	description "Travel to Oblivion to escort a freighter that is delivering uranium to a warlord on Greenrock."
-	autosave
 	source Tundra
 	destination Oblivion
 	to offer
@@ -44246,18 +44261,19 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/human/free worlds 3 checkmate.txt | mission "FWC Pug 5"</summary>
 <pre>mission "FWC Pug 5"
+	autosave
 	name "Liberate &#60;system&#62;"
 	description "Some of the Navy ships have been outfitted with jump drives. Travel with them to the &#60;system&#62; system, avoiding the main Pug fleet in their home system, and reclaim control of the planet."
-	autosave
 	source Rand
 	destination Silver
-	clearance
+	passengers 1
 	to offer
 		has "FWC Pug 4C: done"
-	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
+		clearance revoke "Silver"
 	on offer
+		clearance grant "Silver"
 		conversation
 			`You find Admiral Danforth supervising the repairs of the damaged Navy ships. "Glad you survived that battle!" he says. "These alien ships are much more advanced than ours, but we outnumber them, so now that we've established a strong beachhead I think we actually have a chance at defeating them. The only problem is, the majority of our fleet is still up north. With the Vega system cut off, our supply lines are having to go all the way around through the Dirt Belt. So I'd like to propose liberating Vega next."`
 			choice
@@ -44314,20 +44330,21 @@ document.addEventListener("DOMContentLoaded", function() {
 <details>
 <summary>data/human/free worlds 3 checkmate.txt | mission "FWC Pug 5B"</summary>
 <pre>mission "FWC Pug 5B"
+	autosave
 	landing
 	name "Travel to &#60;planet&#62;"
 	description `Travel with Freya to &#60;planet&#62;, where you can set up the "graviton reflector" to restore the hyperspace link from Sol to the Pug territory. (She thinks Mars is a better option than a heavily populated planet like Earth.)`
-	autosave
 	source Silver
 	destination Mars
-	to offer
-		has "FWC Pug 5: done"
 	passengers 1
 	cargo "graviton reflector" 10
 	blocked `When you land on &#60;origin&#62;, Freya says, "Captain, it looks like you're going to need &#60;capacity&#62; to continue with this mission." You should free up more space, then return here.`
+	to offer
+		has "FWC Pug 5: done"
 	on fail
 		dialog phrase "free worlds failed"
 	on offer
+		clearance revoke "Silver"
 		log "Drove the Pug out of the Vega system with the help of some Navy ships equipped with jump drives. Once again, the Pug somehow managed to evacuate all their people from the planet before the Navy arrived, as if they were already expecting to lose this system."
 		conversation
 			`Once again, the Pug seem to have anticipated your attack and evacuated all their personnel from the planet before your arrival. It's a little disconcerting that they seem to have planned for events to unfold in exactly this way. Once again, you find one of the transmitter stations, abandoned on &#60;origin&#62; but still in working order, and inside the station Freya locates another one of the "reflectors" that she needs in order to complete the link. "I don't get it," she says. "They should've destroyed all this before they left."`
@@ -62927,6 +62944,8 @@ document.addEventListener("DOMContentLoaded", function() {
 				accept
 	on complete
 		payment 35000
+		# Make sure the player can return to Hermes if they leave before picking up the next mission from the spaceport.
+		clearance grant "Hermes"
 		conversation "freighter 2 end"
 </pre>
 
@@ -62946,6 +62965,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	to offer
 		has "Mainsail Intro [2 Freighter]: done"
 	on offer
+		clearance revoke "Hermes"
 		conversation
 			`You find James talking with a group of scientists and dock workers, who seem to be old acquaintances of his. As you approach, he says, "Well guys, here comes my ride. I should probably say goodbye." They head back off to do their work. "Even after all my years as a captain," says James, "I still feel uncomfortable every time I land on &#60;origin&#62;. Every day, scientists on this planet work with pathogens capable of wiping out a planet within months. The danger of infection is such that you need a permit just to live here. Can you imagine spending your life on this planet?"`
 			choice
@@ -63347,6 +63367,8 @@ document.addEventListener("DOMContentLoaded", function() {
 				accept
 	on complete
 		payment 27000
+		# Make sure the player can return to Relic if they leave before picking up the next mission from the spaceport.
+		clearance grant "Relic"
 		conversation "freighter 2 end"
 </pre>
 
@@ -63366,6 +63388,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	to offer
 		has "Delve Intro [2 Freighter]: done"
 	on offer
+		clearance revoke "Relic"
 		conversation "intro relic"
 	on complete
 		payment 10000
@@ -105365,7 +105388,6 @@ document.addEventListener("DOMContentLoaded", function() {
 		not planet "Hai-home"
 		attributes "hai"
 	destination "Hai-home"
-	clearance
 	to offer
 		has "First Contact: Wanderer: offered"
 		has "First Contact: Hai: offered"
@@ -105380,6 +105402,7 @@ document.addEventListener("DOMContentLoaded", function() {
 			`	You manage to contact the local governor's office, but when you speak with the governor he says, "First contact? Human, this is not a task for just any Hai. You must go to our home world, where an official ambassador can join you. I will contact them and tell them to expect you."`
 				accept
 	on accept
+		clearance grant "Hai-home" full "You hail the spaceport authorities and inform them that you're here to meet an ambassador, and that the governor of &#60;origin&#62; should have let them know you're coming. You very quickly receive a response that you're clear for landing."
 		"reputation: Hai" &#62;?= 20
 		"reputation: Hai (Wormhole Access)" &#62;?= 20
 		"reputation: Hai Merchant" &#62;?= 20
@@ -105405,9 +105428,11 @@ document.addEventListener("DOMContentLoaded", function() {
 	destination "Vara K'chrai"
 	clearance
 	passengers 1
+	blocked "You'll need at least one bunk available to bring the ambassador with you to meet the Wanderers. Return when you have space."
 	to offer
 		has "First Contact: Wanderer: offered"
 	on offer
+		clearance revoke "Hai-home"
 		log "People" "Sayari" `Ambassador Sayari, a Hai, served as their envoy to the human government a century ago (although no public records of this exist in human space). She has now been assigned by the Hai to be their diplomat to the Wanderers, and to serve as a translator as well.`
 		conversation
 			`As you are approaching Hai-home, you contact the Hai government and ask if they would be willing to provide an ambassador to help you communicate with the aliens to the north, who seem to speak the Hai language. They immediately direct you to a private government hangar, where a diplomat meets you. She holds out a paw to greet you, and says, "My name is Sayari. I was the envoy to the human government, a century ago."`
