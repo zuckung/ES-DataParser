@@ -368,8 +368,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: idle:"</summary>
-<pre>tip "ship: idle:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: idle:"</summary>
+<pre>tip "ship: table: idle:"
 	`Energy and heat generated per second when this ship is idle, i.e. not firing weapons, moving, or using any other systems.`
 </pre>
 
@@ -377,8 +377,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: moving:"</summary>
-<pre>tip "ship: moving:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: moving:"</summary>
+<pre>tip "ship: table: moving:"
 	`Energy consumed and heat generated per second when this ship is turning and thrusting. Includes the cost of using an afterburner if one is installed, or uses the cost of using reverse thrust if that is greater than the cost of forward thrust. This is in addition to the "idle" amount.`
 </pre>
 
@@ -386,8 +386,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: thrusting:"</summary>
-<pre>tip "ship: thrusting:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: thrusting:"</summary>
+<pre>tip "ship: table: thrusting:"
 	`Energy consumed and heat generated per second when this ship is thrusting. This is in addition to the "idle" amount.`
 </pre>
 
@@ -395,8 +395,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: reversing:"</summary>
-<pre>tip "ship: reversing:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: reversing:"</summary>
+<pre>tip "ship: table: reversing:"
 	`Energy consumed and heat generated per second when this ship is using reverse thrusters. This is in addition to the "idle" amount.`
 </pre>
 
@@ -404,8 +404,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: afterburner:"</summary>
-<pre>tip "ship: afterburner:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: afterburner:"</summary>
+<pre>tip "ship: table: afterburner:"
 	`Energy consumed and heat generated per second when this ship is using its afterburner. This is in addition to the "idle" amount.`
 </pre>
 
@@ -413,17 +413,17 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: turning:"</summary>
-<pre>tip "ship: turning:"
-	`Turn rate, in degrees per second. The higher a ship's mass (including the mass of any cargo or fighters it is carrying), the slower it turns.`
+<summary>data/_ui/tooltips.txt | tip "ship: table: turning:"</summary>
+<pre>tip "ship: table: turning:"
+	`Energy consumed and heat generated per second when this ship is turning. This is in addition to the "idle" amount.`
 </pre>
 
 </details>
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: firing:"</summary>
-<pre>tip "ship: firing:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: firing:"</summary>
+<pre>tip "ship: table: firing:"
 	`Energy consumed and heat generated per second when this ship is firing all its weapons. This is in addition to the "idle" amount. Note that weapons may consume or generate more energy or heat than this at the moment they fire, and this is the average value over time.`
 </pre>
 
@@ -431,8 +431,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: shields / hull:"</summary>
-<pre>tip "ship: shields / hull:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: shields / hull:"</summary>
+<pre>tip "ship: table: shields / hull:"
 	`Energy consumed and heat generated per second when this ship is recharging shields and repairing its hull at the same time. This is in addition to the "idle" amount.`
 </pre>
 
@@ -440,8 +440,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: repairing hull:"</summary>
-<pre>tip "ship: repairing hull:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: repairing hull:"</summary>
+<pre>tip "ship: table: repairing hull:"
 	`Energy consumed and heat generated per second when this ship is repairing its hull. This is in addition to the "idle" amount.`
 </pre>
 
@@ -449,8 +449,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: charging shields:"</summary>
-<pre>tip "ship: charging shields:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: charging shields:"</summary>
+<pre>tip "ship: table: charging shields:"
 	`Energy consumed and heat generated per second when this ship is recharging its shields. This is in addition to the "idle" amount.`
 </pre>
 
@@ -458,8 +458,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: net change:"</summary>
-<pre>tip "ship: net change:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: net change:"</summary>
+<pre>tip "ship: table: net change:"
 	`The sum of the energy consumed and heat generated per second from the above energy and heat values. Represents the worst case scenario when all possible systems are active at once.`
 </pre>
 
@@ -467,8 +467,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: capacity:"</summary>
-<pre>tip "ship: capacity:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: capacity:"</summary>
+<pre>tip "ship: table: capacity:"
 	`Energy capacity allows a ship to temporarily draw more energy than it produces, and can be increased by installing batteries.`
 	`Heat capacity is the highest your heat generation can be without eventually causing your ship to overheat, and is influenced by the mass of the ship. If the "net change" value for heat is greater than this value, then the ship can overheat itself. Weapons with high firing heat per shot can cause you to become overheated even if "net change" is below heat capacity.`
 </pre>
@@ -477,8 +477,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <details>
-<summary>data/_ui/tooltips.txt | tip "ship: surge:"</summary>
-<pre>tip "ship: surge:"
+<summary>data/_ui/tooltips.txt | tip "ship: table: surge:"</summary>
+<pre>tip "ship: table: surge:"
 	`This ship lacks energy storage. Therefore, this is the greatest amount of energy that can be drawn by any of this ship's systems in a single instant, such as the energy required for a single shot of a weapon. Systems that require more than this amount of energy to activate will be unusable.`
 </pre>
 
